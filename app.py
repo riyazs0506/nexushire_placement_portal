@@ -215,8 +215,7 @@ def execute_multi_language(language, code, test_input):
                         capture_output=True,
                         text=True,
                         timeout=3,
-                        cwd=os.path.dirname(filename),remaining_seconds = (test.duration_minutes * 60) - int(elapsed)
-
+                        cwd=os.path.dirname(filename),
                         env={},  # 🔐 Remove environment variables
                         preexec_fn=limit_resources
                     )
@@ -1606,8 +1605,9 @@ def start_test(app_id):
         attempt.start_time = datetime.utcnow()
         db.session.commit()
 
-    elapsed = (datetime.utcnow() - attempt.start_time).total_seconds()
-    remaining_seconds = (test.duration_minutes * 60) - int(elapsed)
+        elapsed = (datetime.utcnow() - attempt.start_time).total_seconds()
+        remaining_seconds = (test.duration_minutes * 60) - int(elapsed)
+
 
     if remaining_seconds <= 0:
         attempt.status = "Rejected"
