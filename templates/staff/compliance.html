@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title mb-4">Placement Compliance Analytics</h2>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-value">{{ total_students }}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-value">{{ placed_students }}</div>
+      <div class="stat-label">Placed Students</div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-value">{{ compliance }}%</div>
+      <div class="stat-label">Compliance Rate</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

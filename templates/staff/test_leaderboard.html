@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-4">📊 Global Test Leaderboard</h4>
+
+<table class="table table-bordered shadow-sm">
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Company</th>
+      <th>Student</th>
+      <th>Department</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for data in leaderboard %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ data.company }}</td>
+      <td>{{ data.student }}</td>
+      <td>{{ data.department }}</td>
+      <td>{{ data.score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

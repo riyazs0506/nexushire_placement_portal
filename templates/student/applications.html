@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">📄 All My Applications</h3>
+
+<div class="card p-4">
+  {% if applications %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Job</th>
+          <th>Status</th>
+          <th>Applied On</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        {% for app, job, company in applications %}
+        <tr>
+          <td>{{ company.name }}</td>
+          <td>{{ job.title }}</td>
+          <td>
+            <span class="badge
+            {% if app.status == 'Applied' %} bg-secondary
+            {% elif app.status == 'Shortlisted' %} bg-warning
+            {% elif app.status == 'Interview' %} bg-info
+            {% elif app.status == 'Selected' %} bg-success
+            {% else %} bg-danger {% endif %}
+            ">
+              {{ app.status }}
+            </span>
+          </td>
+          <td>
+            {{ app.created_at.strftime('%d %b %Y') if app.created_at }}
+          </td>
+        </tr>
+        {% endfor %}
+
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted">You haven’t applied for any jobs yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

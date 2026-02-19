@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">📄 Offer Details</h3>
+
+{% if current_user.offer_lock_enabled %}
+
+<div class="card p-4">
+  <form method="post">
+
+    <input class="form-control mb-3"
+           name="role"
+           placeholder="Job Role"
+           required>
+
+    <input class="form-control mb-3"
+           name="package"
+           placeholder="CTC / Package"
+           required>
+
+    <input class="form-control mb-3"
+           name="location"
+           placeholder="Location"
+           required>
+
+    <input class="form-control mb-4"
+           type="date"
+           name="offer_date"
+           required>
+
+    <button class="btn btn-success">
+      Confirm Offer
+    </button>
+
+  </form>
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+  🚫 Offer issuing is currently <strong>locked</strong> by the Placement Officer.
+</div>
+
+{% endif %}
+
+{% endblock %}

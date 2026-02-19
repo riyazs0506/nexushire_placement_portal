@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4>Your Offers</h4>
+
+{% for o in offers %}
+<div class="card p-3 mb-3">
+  <p><b>Role:</b> {{ o.role }}</p>
+  <p><b>Package:</b> {{ o.package }}</p>
+  <p><b>Location:</b> {{ o.location }}</p>
+
+  <a class="btn btn-success btn-sm" href="/student/respond-offer/{{ o.id }}/Accepted">Accept</a>
+  <a class="btn btn-danger btn-sm" href="/student/respond-offer/{{ o.id }}/Rejected">Reject</a>
+  <a class="btn btn-outline-light btn-sm" href="/offer-letter/{{ o.id }}">Offer Letter</a>
+</div>
+{% endfor %}
+
+{% endblock %}

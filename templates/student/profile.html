@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+
+  <h4 class="mb-3">Student Profile</h4>
+
+  <!-- 🔒 Lock Message -->
+  {% if not current_user.profile_edit_enabled %}
+    <div class="alert alert-warning">
+      Profile editing is currently locked by the Placement Office.
+      You can view your details but cannot update them.
+    </div>
+  {% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <script>
+        alert("{{ message }}");
+      </script>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+  <form method="post" enctype="multipart/form-data">
+
+    <input class="form-control mb-2"
+           name="dob"
+           placeholder="Date of Birth"
+           value="{{ profile.dob if profile else '' }}"
+           {% if not current_user.profile_edit_enabled %}disabled{% endif %}
+           required>
+
+    <input class="form-control mb-2"
+           name="department"
+           placeholder="Department"
+           value="{{ profile.department if profile else '' }}"
+           {% if not current_user.profile_edit_enabled %}disabled{% endif %}
+           required>
+
+    <input class="form-control mb-2"
+           name="cgpa"
+           placeholder="CGPA"
+           step="0.01"
+           value="{{ profile.cgpa if profile else '' }}"
+           {% if not current_user.profile_edit_enabled %}disabled{% endif %}
+           required>
+
+    <textarea class="form-control mb-2"
+              name="skills"
+              placeholder="Skills"
+              {% if not current_user.profile_edit_enabled %}disabled{% endif %}
+              required>{{ profile.skills if profile else '' }}</textarea>
+
+    <input class="form-control mb-2"
+           name="github"
+           placeholder="GitHub URL"
+           value="{{ profile.github if profile else '' }}"
+           {% if not current_user.profile_edit_enabled %}disabled{% endif %}>
+
+    <input class="form-control mb-2"
+           name="linkedin"
+           placeholder="LinkedIn URL"
+           value="{{ profile.linkedin if profile else '' }}"
+           {% if not current_user.profile_edit_enabled %}disabled{% endif %}>
+
+    {% if current_user.profile_edit_enabled %}
+      <label class="mt-2">Upload Resume (PDF)</label>
+      <input class="form-control mb-3"
+             type="file"
+             name="resume"
+             accept="application/pdf">
+    {% else %}
+      {% if profile and profile.resume %}
+        <p class="text-muted mt-2">
+          📄 Resume uploaded: <b>{{ profile.resume }}</b>
+        </p>
+      {% endif %}
+    {% endif %}
+
+    {% if current_user.profile_edit_enabled %}
+      <button class="btn btn-primary">
+        Save Profile
+      </button>
+    {% else %}
+      <button class="btn btn-secondary" disabled>
+        Editing Disabled
+      </button>
+    {% endif %}
+
+  </form>
+</div>
+
+{% endblock %}

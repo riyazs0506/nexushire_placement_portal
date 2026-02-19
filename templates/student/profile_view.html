@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+<h4>{{ student.name }}</h4>
+<p><b>Email:</b> {{ student.email }}</p>
+<p><b>Department:</b> {{ profile.department }}</p>
+<p><b>CGPA:</b> {{ profile.cgpa }}</p>
+<p><b>Skills:</b> {{ profile.skills }}</p>
+
+<p><a href="{{ profile.github }}" target="_blank">GitHub</a></p>
+<p><a href="{{ profile.linkedin }}" target="_blank">LinkedIn</a></p>
+
+{% if profile.resume %}
+<a class="btn btn-outline-success" href="/resume/{{ student.id }}">Download Resume</a>
+{% endif %}
+</div>
+{% endblock %}

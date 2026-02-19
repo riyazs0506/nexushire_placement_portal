@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow-sm">
+
+  <!-- ================= HEADER ================= -->
+  <div class="d-flex justify-content-between align-items-center">
+
+    <div>
+      <h4 class="mb-0">
+        🧪 {{ test.company.name }} - {{ test.job.title }}
+      </h4>
+      <small class="text-muted">
+        Total Marks: {{ test.total_marks }}
+      </small>
+    </div>
+
+    <div>
+      <span class="badge bg-danger me-2">
+        ⏳ Time Left: <span id="timer"></span>
+      </span>
+
+      <span class="badge bg-warning text-dark">
+        ⚠ Violations: <span id="violationCount">0</span>
+      </span>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <form method="POST"
+        id="testForm"
+        action="{{ url_for('submit_test', app_id=app_id) }}">
+
+    <!-- ================= MCQ SECTION ================= -->
+    <h5 class="mb-3">🧠 Aptitude Section</h5>
+
+    {% for q in questions if q.section == "MCQ" %}
+    <div class="card p-3 mb-3 shadow-sm">
+
+      <h6>Q{{ loop.index }}. {{ q.question }}</h6>
+
+      {% for opt,label in [("A",q.option_a),("B",q.option_b),("C",q.option_c),("D",q.option_d)] %}
+      <div>
+        <input type="radio" name="q{{ q.id }}" value="{{ opt }}">
+        {{ label }}
+      </div>
+      {% endfor %}
+
+      <small class="text-muted">
+        Difficulty: {{ q.difficulty }} |
+        Marks: {{ q.marks }}
+      </small>
+
+    </div>
+    {% endfor %}
+
+    <!-- ================= CODING SECTION ================= -->
+    <h5 class="mt-4 mb-3">💻 Coding Section</h5>
+
+    {% for q in questions if q.section == "CODING" %}
+    <div class="card p-3 mb-4 shadow-sm">
+
+      <h6>{{ q.question }}</h6>
+
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <label>Select Language</label>
+          <select id="lang{{ q.id }}" class="form-control">
+            {% set langs = q.allowed_languages.split(",") %}
+            {% for lang in langs %}
+              <option value="{{ lang }}">{{ lang.upper() }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-6 text-end">
+          <small>
+            Difficulty: {{ q.difficulty }} |
+            Marks: {{ q.marks }}
+          </small>
+        </div>
+      </div>
+
+      <textarea id="code{{ q.id }}"
+                name="q{{ q.id }}"
+                class="form-control"
+                rows="12"
+                placeholder="Write your solution here...">{{ q.template_code or "" }}</textarea>
+
+      <button type="button"
+              class="btn btn-primary mt-2"
+              onclick="runCode({{ q.id }})">
+        ▶ Run Code
+      </button>
+
+      <div id="result{{ q.id }}" class="mt-3"></div>
+
+    </div>
+    {% endfor %}
+
+    <div class="text-end">
+      <button class="btn btn-success px-4">
+        Submit Test
+      </button>
+    </div>
+
+  </form>
+
+</div>
+
+<!-- ================= SOCKET ================= -->
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+
+<script>
+
+// ================= GLOBAL =================
+let socket = io();
+let submitted = false;
+let violations = 0;
+let maxViolations = 3;
+let remainingSeconds = {{ remaining_seconds }};
+
+// ================= FULLSCREEN =================
+function enterFullScreen() {
+    let elem = document.documentElement;
+    if (elem.requestFullscreen) elem.requestFullscreen();
+}
+
+window.onload = function() {
+    enterFullScreen();
+    restoreSavedAnswers();
+};
+
+document.addEventListener("fullscreenchange", function() {
+    if (!document.fullscreenElement) {
+        registerViolation("Exited Fullscreen");
+    }
+});
+
+// ================= TIMER =================
+function updateTimerDisplay(seconds) {
+
+    let minutes = Math.floor(seconds / 60);
+    let secs = seconds % 60;
+
+    document.getElementById("timer").innerText =
+        minutes + ":" + (secs < 10 ? "0" : "") + secs;
+
+    if (seconds <= 0) autoSubmit("Time Expired");
+}
+
+setInterval(function() {
+    socket.emit("request_time", { app_id: {{ app_id }} });
+}, 1000);
+
+socket.on("time_update", function(data) {
+    updateTimerDisplay(data.remaining);
+});
+
+// ================= RUN CODE =================
+function runCode(questionId) {
+
+    let code = document.getElementById("code" + questionId).value;
+    let language = document.getElementById("lang" + questionId).value;
+
+    let resultDiv = document.getElementById("result" + questionId);
+    resultDiv.innerHTML = "<div class='text-info'>Running...</div>";
+
+    fetch("/student/test/run-code/" + questionId, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            code: code,
+            language: language
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        resultDiv.innerHTML = "";
+
+        if (data.error) {
+            resultDiv.innerHTML =
+                "<div class='alert alert-danger'><b>Error:</b><br>" +
+                data.error +
+                "</div>";
+            return;
+        }
+
+        data.results.forEach(r => {
+
+            let status = r.passed
+                ? "<span class='text-success'>PASS</span>"
+                : "<span class='text-danger'>FAIL</span>";
+
+            let errorBlock = r.error
+                ? "<div class='text-danger'><b>Error:</b> " + r.error + "</div>"
+                : "";
+
+            let suggestionBlock = r.suggestion
+                ? "<div class='text-warning'><b>Suggestion:</b> " + r.suggestion + "</div>"
+                : "";
+
+            resultDiv.innerHTML += `
+                <div class="border p-2 mt-2 small bg-light">
+                    <b>Input:</b> ${r.input}<br>
+                    <b>Expected:</b> ${r.expected}<br>
+                    <b>Your Output:</b> ${r.output}<br>
+                    <b>Status:</b> ${status}
+                    ${errorBlock}
+                    ${suggestionBlock}
+                </div>
+            `;
+        });
+    });
+}
+
+// ================= AUTO SAVE =================
+function autoSave() {
+
+    if (submitted) return;
+
+    let formData = new FormData(document.getElementById("testForm"));
+    let answers = {};
+
+    for (let pair of formData.entries()) {
+        answers[pair[0]] = pair[1];
+    }
+
+    fetch("/student/test/save/{{ app_id }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ answers: answers })
+    });
+}
+
+setInterval(autoSave, 30000);
+
+// ================= RESTORE =================
+function restoreSavedAnswers() {
+
+    let saved = {{ saved_answers|tojson|safe }};
+
+    for (let key in saved) {
+
+        let fields = document.getElementsByName(key);
+        if (!fields.length) continue;
+
+        if (fields[0].type === "radio") {
+            for (let radio of fields) {
+                if (radio.value === saved[key]) {
+                    radio.checked = true;
+                }
+            }
+        } else {
+            fields[0].value = saved[key];
+        }
+    }
+}
+
+// ================= VIOLATION =================
+function registerViolation(reason) {
+
+    violations++;
+    document.getElementById("violationCount").innerText = violations;
+
+    fetch("/student/test/violation/{{ app_id }}", { method: "POST" });
+
+    if (violations >= maxViolations) {
+        autoSubmit("Too many violations");
+    }
+}
+
+// ================= AUTO SUBMIT =================
+function autoSubmit(reason) {
+
+    if (submitted) return;
+    submitted = true;
+
+    fetch("/student/test/auto-submit/{{ app_id }}", {
+        method: "POST"
+    }).then(() => {
+        alert("Test auto submitted: " + reason);
+        window.location.href = "/student";
+    });
+}
+
+// ================= CHEAT BLOCK =================
+document.addEventListener("keydown", function(e) {
+
+    if (
+        e.key === "F12" ||
+        e.key === "Escape" ||
+        (e.ctrlKey && e.key === "r")
+    ) {
+        e.preventDefault();
+        registerViolation("Blocked key: " + e.key);
+    }
+});
+
+document.addEventListener("visibilitychange", function() {
+    if (document.hidden) registerViolation("Tab switch");
+});
+
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+    registerViolation("Right click");
+});
+
+window.onbeforeunload = function() {
+    navigator.sendBeacon("/student/test/violation/{{ app_id }}");
+};
+
+</script>
+
+{% endblock %}

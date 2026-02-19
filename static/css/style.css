@@ -1,0 +1,316 @@
+/* ===============================
+   ROOT VARIABLES – ROYAL LIGHT
+================================ */
+:root {
+  /* Background */
+  --bg-main: #f8fafc;          /* soft white */
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-input: #ffffff;
+
+  /* Royal Brand */
+  --primary: #4f46e5;          /* royal indigo */
+  --primary-hover: #4338ca;
+  --secondary: #0ea5e9;        /* sky blue */
+
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #ca8a04;
+
+  /* Text */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+
+  /* Effects */
+  --border-soft: rgba(15,23,42,0.08);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background:
+    radial-gradient(900px 400px at 10% -10%, rgba(79,70,229,0.12), transparent 45%),
+    radial-gradient(900px 400px at 90% -10%, rgba(14,165,233,0.10), transparent 45%),
+    var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container {
+  max-width: 1200px;
+}
+
+/* ===============================
+   NAVBAR – ROYAL GLASS
+================================ */
+.navbar {
+  background: rgba(255,255,255,0.85) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--primary) !important;
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary) !important;
+}
+
+/* ===============================
+   CARDS – ROYAL GLASS
+================================ */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 40px rgba(15,23,42,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 60px rgba(15,23,42,0.12);
+}
+
+.card-header,
+.card-footer {
+  background: transparent;
+  border-color: var(--border-soft);
+  font-weight: 600;
+}
+
+/* ===============================
+   FORMS
+================================ */
+label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+input,
+textarea,
+select {
+  background: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  transition: all 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(79,70,229,0.18) !important;
+}
+
+/* ===============================
+   BUTTONS – ROYAL
+================================ */
+.btn {
+  border-radius: 14px !important;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5, #4338ca);
+  box-shadow: 0 10px 28px rgba(79,70,229,0.35);
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  border: 1px solid var(--border-soft);
+  color: var(--primary);
+}
+
+.btn-outline-light:hover {
+  background: rgba(79,70,229,0.08);
+}
+
+/* ===============================
+   ALERTS
+================================ */
+.alert {
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+}
+
+.alert-success { background: rgba(22,163,74,0.12); color: #166534; }
+.alert-danger  { background: rgba(220,38,38,0.12); color: #7f1d1d; }
+.alert-warning { background: rgba(202,138,4,0.15); color: #78350f; }
+.alert-info    { background: rgba(14,165,233,0.12); color: #075985; }
+
+/* ===============================
+   TABLES
+================================ */
+.table {
+  color: var(--text-main);
+}
+
+.table thead th {
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.table tbody tr:hover {
+  background: rgba(79,70,229,0.04);
+}
+
+/* ===============================
+   DASHBOARD STATS
+================================ */
+.stat-card {
+  padding: 22px;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(79,70,229,0.08),
+      rgba(14,165,233,0.08)
+    );
+  border: 1px solid var(--border-soft);
+}
+
+.stat-value {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   MOBILE
+================================ */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .stat-value {
+    font-size: 1.7rem;
+  }
+}
+
+/* ===============================
+   SCROLLBAR
+================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e7eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#6366f1, #0ea5e9);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#4f46e5, #0284c7);
+}
+/* Floating Back Button */
+.back-btn {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 16px;
+  border-radius: 999px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  color: var(--text-main);
+  text-decoration: none;
+
+  background: rgba(255,255,255,0.15);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateX(-4px);
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background: #0d6efd;
+  color: #fff;
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-left 25s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}

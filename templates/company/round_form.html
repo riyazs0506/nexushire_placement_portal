@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">🎯 Conduct Placement Round</h3>
+
+<div class="card p-4 shadow-sm">
+
+  <h5 class="mb-3">
+    Student ID: {{ application.student_id }} |
+    Current Status: 
+    <span class="badge bg-info">{{ application.status }}</span>
+  </h5>
+
+  <!-- Completed Rounds -->
+  {% if conducted_rounds %}
+  <div class="mb-3">
+    <strong>Completed Rounds:</strong>
+    {% for r in conducted_rounds %}
+      <span class="badge bg-success">{{ r }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST">
+
+    <!-- Round Selection (Smart Flow) -->
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Round Name</label>
+      <select name="round_name" class="form-select" required>
+
+        <option value="">Select Round</option>
+
+        {% if "Aptitude" not in conducted_rounds %}
+          <option value="Aptitude">Aptitude</option>
+        {% endif %}
+
+        {% if "Aptitude" in conducted_rounds 
+              and "Technical" not in conducted_rounds %}
+          <option value="Technical">Technical</option>
+        {% endif %}
+
+        {% if "Technical" in conducted_rounds 
+              and "HR" not in conducted_rounds %}
+          <option value="HR">HR</option>
+        {% endif %}
+
+      </select>
+    </div>
+
+    <!-- Marks -->
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label class="form-label">Marks Obtained</label>
+        <input type="number" name="marks" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Maximum Marks</label>
+        <input type="number" name="max_marks" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Pass Marks</label>
+        <input type="number" name="pass_marks" class="form-control" required>
+      </div>
+
+    </div>
+
+    <!-- Remarks -->
+    <div class="mt-3">
+      <label class="form-label">Remarks</label>
+      <textarea name="remarks" rows="3"
+                class="form-control"
+                placeholder="Performance feedback (optional)"></textarea>
+    </div>
+
+    <div class="mt-4 text-end">
+      <button type="submit" class="btn btn-success px-4">
+        ✅ Save Round
+      </button>
+
+      <a href="{{ url_for('company_applications', job_id=application.job_id) }}"
+         class="btn btn-secondary">
+         Cancel
+      </a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

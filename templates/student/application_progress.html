@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="mb-3">📊 Application Progress</h4>
+
+<p><b>Current Status:</b>
+  <span class="badge bg-info">{{ application.status }}</span>
+</p>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Round</th>
+      <th>Marks</th>
+      <th>Status</th>
+      <th>Remarks</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for r in rounds %}
+    <tr>
+      <td>{{ r.round_name }}</td>
+      <td>{{ r.marks }} / {{ r.max_marks }}</td>
+      <td>
+        <span class="badge
+          {% if r.status == 'Qualified' %}bg-success{% else %}bg-danger{% endif %}">
+          {{ r.status }}
+        </span>
+      </td>
+      <td>{{ r.remarks }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- ===== Placement Consent ===== -->
+{% if application.status == "Selected" %}
+<div class="card p-3 mt-4">
+  <h5>📝 Placement Consent</h5>
+
+  {% if not consent or not consent.consent_given %}
+    <form method="post" action="{{ url_for('placement_consent') }}">
+      <p class="text-muted">
+        By accepting, you officially agree to this placement offer.
+      </p>
+      <button class="btn btn-success">
+        ✅ Accept Placement
+      </button>
+    </form>
+  {% else %}
+    <span class="badge bg-success">
+      Placement Accepted
+    </span>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

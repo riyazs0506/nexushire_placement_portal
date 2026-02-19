@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="page-title mb-4">🏢 Registered Companies</h3>
+
+<div class="card p-4">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Company Name</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for c in companies %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.company_location or "-" }}</td>
+
+        <td>
+          {% if c.is_verified %}
+            <span class="badge bg-success">Verified</span>
+          {% else %}
+            <span class="badge bg-warning text-dark">Pending</span>
+          {% endif %}
+        </td>
+
+        <td class="d-flex gap-2">
+          <a href="{{ url_for('staff_view_company', company_id=c.id) }}"
+             class="btn btn-outline-light btn-sm">
+            View Profile
+          </a>
+
+          {% if not c.is_verified %}
+          <a href="{{ url_for('verify_company', company_id=c.id) }}"
+             class="btn btn-success btn-sm">
+            Approve
+          </a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

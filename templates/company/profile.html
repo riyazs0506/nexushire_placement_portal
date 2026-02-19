@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="mb-3">🏢 Company Profile</h4>
+
+<!-- ===== Profile Status ===== -->
+<div class="card p-3 mb-4">
+  <h6 class="fw-bold mb-2">Profile Status</h6>
+
+  {% if not company.company_hr_name %}
+    <span class="badge bg-danger mb-2">Profile Incomplete</span>
+    <p class="text-muted mb-0">
+      Please complete all details below to activate your account.
+    </p>
+
+  {% elif not company.is_verified %}
+    <span class="badge bg-warning mb-2">Pending Verification</span>
+    <p class="text-muted mb-0">
+      Your profile is under review by the Placement Officer.
+    </p>
+
+  {% else %}
+    <span class="badge bg-success mb-2">Verified</span>
+    <p class="text-muted mb-0">
+      Your company profile is approved and active.
+    </p>
+  {% endif %}
+</div>
+
+<!-- ===== Profile Form ===== -->
+<div class="card p-4">
+
+  <form method="post">
+
+    <div class="mb-3">
+      <label class="form-label">HR / Contact Person Name</label>
+      <input class="form-control"
+             name="hr_name"
+             value="{{ company.company_hr_name or '' }}"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Company Website</label>
+      <input class="form-control"
+             name="website"
+             value="{{ company.company_website or '' }}"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Company Location</label>
+      <input class="form-control"
+             name="location"
+             value="{{ company.company_location or '' }}"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Company Description</label>
+      <textarea class="form-control"
+                name="description"
+                rows="4"
+                required>{{ company.company_description or '' }}</textarea>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-success">
+        💾 Save Profile
+      </button>
+
+      <a href="{{ url_for('company_dashboard') }}"
+         class="btn btn-outline-light">
+        ← Back to Dashboard
+      </a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

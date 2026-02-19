@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<div class="card p-4">
+  <h4 class="mb-3">📝 Create Job</h4>
+
+  <form method="post">
+
+    <!-- Job Title -->
+    <input class="form-control mb-2"
+           name="title"
+           placeholder="Job Title"
+           required>
+
+    <!-- Job Description -->
+    <textarea class="form-control mb-2"
+              name="description"
+              placeholder="Job Description"
+              rows="4"
+              required></textarea>
+
+    <!-- ===== Eligibility Section ===== -->
+    <h6 class="mt-3">🎯 Optional Eligibility</h6>
+
+    <input class="form-control mb-2"
+           name="min_cgpa"
+           placeholder="Minimum CGPA (Eg: 6.5)">
+
+    <input class="form-control mb-3"
+           name="department"
+           placeholder="Eligible Department (Eg: CSE, IT)">
+
+    <!-- ===== JOB DEADLINE (NEW) ===== -->
+    <h6 class="mt-3">⏰ Application Deadline</h6>
+
+    <input type="date"
+           class="form-control mb-3"
+           name="last_date">
+
+    <small class="text-muted d-block mb-3">
+      Students cannot apply after this date
+    </small>
+
+    <!-- Submit -->
+    <button class="btn btn-success w-100">
+      ✅ Post Job
+    </button>
+
+  </form>
+</div>
+
+{% endblock %}

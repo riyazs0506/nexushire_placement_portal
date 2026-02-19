@@ -1,0 +1,16 @@
+Flask
+Flask-Login
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-WTF
+Flask-Limiter
+Flask-Caching
+Flask-SocketIO
+Werkzeug
+pymysql
+redis
+celery
+eventlet
+reportlab
+openpyxl
+gunicorn

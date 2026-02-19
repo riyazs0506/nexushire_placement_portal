@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="page-title mb-4">🎓 All Students</h3>
+
+<div class="card p-4">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Department</th>
+        <th>CGPA</th>
+        <th>Edit Access</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for user, profile in students %}
+      <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ profile.department if profile else '-' }}</td>
+        <td>{{ profile.cgpa if profile else '-' }}</td>
+
+        <td>
+          {% if user.profile_edit_enabled %}
+            <span class="badge bg-success">Enabled</span>
+          {% else %}
+            <span class="badge bg-danger">Locked</span>
+          {% endif %}
+        </td>
+
+        <td>
+          <a href="{{ url_for('staff_view_student', student_id=user.id) }}"
+             class="btn btn-outline-light btn-sm">
+            View Profile
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="page-title mb-4">📢 All Announcements</h3>
+
+{% for a in announcements %}
+  <div class="card p-4 mb-3">
+    <h6 class="fw-bold">{{ a.title }}</h6>
+    <p>{{ a.message }}</p>
+    <small class="text-muted">
+      {{ a.created_at.strftime('%d %b %Y') }}
+    </small>
+  </div>
+{% endfor %}
+
+{% endblock %}

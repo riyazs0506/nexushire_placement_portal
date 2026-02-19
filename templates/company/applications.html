@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="mb-3">📄 Applicants – {{ job.title }}</h4>
+
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Department</th>
+      <th>CGPA</th>
+      <th>Resume</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+  {% for app, student, profile, consent in applications %}
+    <tr>
+
+      <!-- Student Name -->
+      <td class="fw-semibold">
+        {{ student.name }}
+      </td>
+
+      <!-- Department -->
+      <td>
+        {{ profile.department if profile else '—' }}
+      </td>
+
+      <!-- CGPA -->
+      <td>
+        {{ profile.cgpa if profile else '—' }}
+      </td>
+
+      <!-- Resume -->
+      <td>
+        {% if profile and profile.resume %}
+          <a href="{{ url_for('static',
+                              filename='uploads/resumes/' ~ profile.resume) }}"
+             target="_blank"
+             class="btn btn-outline-info btn-sm">
+            View Resume
+          </a>
+        {% else %}
+          <span class="text-muted">Not uploaded</span>
+        {% endif %}
+      </td>
+
+      <!-- Status Badge -->
+      <td>
+        <span class="badge
+          {% if app.status == 'Applied' %} bg-secondary
+          {% elif app.status == 'Shortlisted' %} bg-warning
+          {% elif app.status == 'Interview' %} bg-info
+          {% elif app.status == 'Selected' %} bg-success
+          {% elif app.status == 'Rejected' %} bg-danger
+          {% endif %}
+        ">
+          {{ app.status }}
+        </span>
+      </td>
+
+      <!-- Actions -->
+      <td>
+
+        {% if app.status in ['Shortlisted', 'Interview'] %}
+
+          <a href="{{ url_for('conduct_round', app_id=app.id) }}"
+             class="btn btn-primary btn-sm">
+            🧪 Conduct Round
+          </a>
+
+        {% elif app.status == 'Selected' %}
+
+          {% if consent and consent.consent_given
+                and not current_user.offer_lock_enabled %}
+
+            <a href="{{ url_for('offer_letter', aid=app.id) }}"
+               class="btn btn-success btn-sm">
+              📄 Generate Offer
+            </a>
+
+          {% elif current_user.offer_lock_enabled %}
+            <span class="badge bg-warning">Offer Locked</span>
+
+          {% else %}
+            <span class="text-muted">Waiting for consent</span>
+          {% endif %}
+
+        {% else %}
+          <span class="text-muted">No action</span>
+        {% endif %}
+
+      </td>
+
+    </tr>
+  {% endfor %}
+
+  </tbody>
+</table>
+
+{% if not applications %}
+  <p class="text-muted">No applicants yet.</p>
+{% endif %}
+
+{% endblock %}

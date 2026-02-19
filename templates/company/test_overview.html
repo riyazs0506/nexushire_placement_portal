@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">🧪 Test Overview & Analytics</h3>
+
+<div class="card p-4 shadow-sm">
+
+  {% if job_tests %}
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+
+      <thead class="table-light">
+        <tr>
+          <th>Job Role</th>
+          <th>Total Attempts</th>
+          <th>Qualified</th>
+          <th>Rejected</th>
+          <th>Leaderboard</th>
+          <th>Export</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+      {% for job in jobs %}
+        {% if job.id in job_tests %}
+
+        {% set test = job_tests[job.id] %}
+
+        <tr>
+
+          <td>
+            <strong>{{ job.title }}</strong>
+          </td>
+
+          <td>
+            {{ test.attempts|length }}
+          </td>
+
+          <td class="text-success">
+            {{ test.attempts
+               |selectattr("status","equalto","Qualified")
+               |list
+               |length }}
+          </td>
+
+          <td class="text-danger">
+            {{ test.attempts
+               |selectattr("status","equalto","Rejected")
+               |list
+               |length }}
+          </td>
+
+          <td>
+            <a href="{{ url_for('company_test_leaderboard',
+                                test_id=test.id) }}"
+               class="btn btn-sm btn-outline-warning">
+               🏆 Leaderboard
+            </a>
+          </td>
+
+          <td>
+            <a href="{{ url_for('export_test_results',
+                                test_id=test.id) }}"
+               class="btn btn-sm btn-outline-success">
+               📥 Export Excel
+            </a>
+          </td>
+
+        </tr>
+
+        {% endif %}
+      {% endfor %}
+
+      </tbody>
+
+    </table>
+  </div>
+
+  {% else %}
+    <div class="alert alert-info">
+      No tests created yet.
+    </div>
+  {% endif %}
+
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('company_dashboard') }}"
+     class="btn btn-secondary">
+     ← Back to Dashboard
+  </a>
+</div>
+
+{% endblock %}

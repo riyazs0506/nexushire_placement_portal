@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="container text-center" style="padding-top:80px;padding-bottom:60px;">
+  <h1 class="fw-bold display-5 mb-3">
+    Smart Campus Placement,<br class="d-none d-md-block">
+    <span style="color:#6366f1;">Reimagined</span>
+  </h1>
+
+  <p class="text-muted fs-5 mb-4">
+    NexusHire connects students, recruiters, and placement officers on one secure,
+    transparent, and intelligent platform.
+  </p>
+
+  <div class="d-flex justify-content-center gap-3 flex-wrap">
+    <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
+    <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+  </div>
+</section>
+
+<!-- ================= PREMIUM COUNTERS ================= -->
+<section class="container my-5">
+  <div class="row g-4 text-center">
+
+    <div class="col-md-4">
+      <div class="stat-card h-100">
+        <div class="stat-value" data-count="students">0</div>
+        <div class="stat-label">Registered Students</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card h-100">
+        <div class="stat-value" data-count="companies">0</div>
+        <div class="stat-label">Verified Companies</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="stat-card h-100">
+        <div class="stat-value" data-count="placed">0</div>
+        <div class="stat-label">Students Placed</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="container mb-5">
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <h5 class="fw-bold">Role-Based Access</h5>
+        <p class="text-muted mt-2">
+          Students, companies, and placement officers get dedicated dashboards.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <h5 class="fw-bold">End-to-End Recruitment</h5>
+        <p class="text-muted mt-2">
+          Job posting to offer letter generation in one system.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-4 h-100">
+        <h5 class="fw-bold">Real-Time Transparency</h5>
+        <p class="text-muted mt-2">
+          Live tracking of applications and placements.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

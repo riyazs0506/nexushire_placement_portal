@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+  <h4>{{ company.name }}</h4>
+
+  <p><b>HR Name:</b> {{ company.company_hr_name }}</p>
+  <p><b>Website:</b> <a href="{{ company.company_website }}" target="_blank">{{ company.company_website }}</a></p>
+  <p><b>Location:</b> {{ company.company_location }}</p>
+  <p><b>Description:</b></p>
+  <p>{{ company.company_description }}</p>
+
+  {% if not company.is_verified %}
+    <a href="/staff/verify-company/{{ company.id }}"
+       class="btn btn-success">Verify Company</a>
+  {% else %}
+    <span class="badge bg-success">Verified</span>
+  {% endif %}
+</div>
+
+{% endblock %}

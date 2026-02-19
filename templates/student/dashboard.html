@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4">🎓 Student Dashboard</h3>
+
+<!-- ================= KPI CARDS ================= -->
+<div class="row g-3 mb-4">
+
+  <div class="col-md-3">
+    <div class="card p-3 text-center shadow-sm">
+      <h6>Companies Attended</h6>
+      <h3>{{ student_counts.companies }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 text-center shadow-sm">
+      <h6>Applied</h6>
+      <h3>{{ student_counts.applied }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 text-center shadow-sm">
+      <h6>Shortlisted</h6>
+      <h3 class="text-warning">{{ student_counts.shortlisted }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 text-center shadow-sm">
+      <h6>Placed</h6>
+      <h3 class="text-success">{{ student_counts.placed }}</h3>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= READINESS ================= -->
+<div class="card p-4 mb-4 shadow-sm">
+  <h5>Placement Readiness</h5>
+  <div class="progress" style="height:20px">
+    <div class="progress-bar bg-success"
+         style="width: {{ calculate_readiness(current_user.id) }}%">
+      {{ calculate_readiness(current_user.id) }}%
+    </div>
+  </div>
+</div>
+
+<!-- ================= IMPORTANT APPLICATION STATUS ================= -->
+<h5 class="mb-3">📌 Application Status (Important)</h5>
+
+{% set ns = namespace(has_important=false) %}
+
+<table class="table table-striped align-middle shadow-sm">
+  <tr>
+    <th>Company</th>
+    <th>Job</th>
+    <th>Status</th>
+  </tr>
+
+  {% for app, job, company in my_applications %}
+    {% if app.status in ['Interview', 'Selected'] %}
+      {% set ns.has_important = true %}
+      <tr>
+        <td>{{ company.name }}</td>
+        <td>{{ job.title }}</td>
+        <td>
+          <span class="badge
+            {% if app.status == 'Interview' %} bg-info
+            {% elif app.status == 'Selected' %} bg-success
+            {% endif %}">
+            {{ app.status }}
+          </span>
+        </td>
+      </tr>
+    {% endif %}
+  {% endfor %}
+</table>
+
+{% if not ns.has_important %}
+  <p class="text-muted">No active interview or offers right now.</p>
+{% endif %}
+
+<a href="{{ url_for('student_applications') }}"
+   class="btn btn-outline-secondary btn-sm mt-2 mb-4">
+  📄 View All Applications
+</a>
+
+<!-- ================= OFFER ACCEPTANCE ================= -->
+{% for app, job, company in my_applications %}
+{% if app.status == "Selected" %}
+<div class="card p-4 mt-3 shadow-sm">
+  <h5>🎉 Offer from {{ company.name }}</h5>
+
+  {% if not app.offer_response %}
+    <a href="{{ url_for('offer_response', app_id=app.id, response='Accepted') }}"
+       class="btn btn-success btn-sm">
+       Accept Offer
+    </a>
+
+    <a href="{{ url_for('offer_response', app_id=app.id, response='Rejected') }}"
+       class="btn btn-danger btn-sm ms-2">
+       Reject Offer
+    </a>
+  {% else %}
+    <span class="badge bg-info">
+      Offer {{ app.offer_response }}
+    </span>
+  {% endif %}
+</div>
+{% endif %}
+{% endfor %}
+
+<hr class="my-4">
+
+<!-- ================= AVAILABLE JOBS ================= -->
+<h5>💼 Available Jobs</h5>
+
+<div class="row g-3 mb-4">
+{% for j in jobs %}
+  <div class="col-md-4">
+    <div class="card p-3 h-100 shadow-sm">
+      <h6>{{ j.title }}</h6>
+      <p class="small text-muted">{{ j.description }}</p>
+
+      {% if j.last_date %}
+      <p class="text-muted small">
+        Deadline: {{ j.last_date }}
+      </p>
+      {% endif %}
+
+      <a href="{{ url_for('apply', job_id=j.id) }}"
+         class="btn btn-outline-primary btn-sm">
+        Apply
+      </a>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+<!-- ================= ONLINE TEST NOTIFICATION ================= -->
+
+{% set ns2 = namespace(test_found=false) %}
+
+{% for app, job, company in my_applications %}
+
+  {% if job.id in test_job_ids %}
+
+    {% set ns2.test_found = true %}
+
+    <div class="alert alert-info d-flex justify-content-between align-items-center shadow-sm">
+      <div>
+        🧪 <strong>Online Test Available</strong><br>
+        {{ company.name }} - {{ job.title }}
+      </div>
+
+      <a href="{{ url_for('start_test', app_id=app.id) }}"
+         class="btn btn-sm btn-primary">
+         ▶ Start Test
+      </a>
+    </div>
+
+  {% endif %}
+
+{% endfor %}
+
+{% if not ns2.test_found %}
+  <p class="text-muted">No active tests available.</p>
+{% endif %}
+
+
+
+{% endblock %}

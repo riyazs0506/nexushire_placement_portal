@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-3">🔔 All Notifications</h4>
+
+{% for n in notifications %}
+  <div class="card p-3 mb-2">
+    <strong>{{ n.title }}</strong>
+    <p class="text-muted">{{ n.message }}</p>
+    <small>{{ n.created_at }}</small>
+  </div>
+{% else %}
+  <p class="text-muted">No notifications</p>
+{% endfor %}
+
+{% endblock %}
+

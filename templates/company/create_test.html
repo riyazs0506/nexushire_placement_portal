@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow-sm">
+<h4>Create Online Test</h4>
+
+<form method="POST">
+
+  <div class="row g-3">
+
+    <div class="col-md-4">
+      <label>Duration (Minutes)</label>
+      <input type="number" name="duration" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+      <label>Total Marks</label>
+      <input type="number" name="total_marks" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+      <label>Pass Marks</label>
+      <input type="number" name="pass_marks" class="form-control" required>
+    </div>
+    <div class="mb-3">
+  <label>Start Time</label>
+  <input type="datetime-local"
+         name="start_time"
+         class="form-control"
+         required>
+</div>
+
+
+
+  </div>
+
+  <hr>
+
+  <h5>Auto Question Selection</h5>
+
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <label>Number of MCQ (1 mark each)</label>
+      <input type="number" name="mcq_count" max="20"
+             class="form-control" required>
+    </div>
+
+    <div class="col-md-6">
+      <label>Number of Coding Questions( 5 marks each)</label>
+      <input type="number" name="coding_count" max="5"
+             class="form-control" required>
+    </div>
+
+  </div>
+
+  <button class="btn btn-success mt-4">
+    Create Test & Auto Generate Questions
+  </button>
+
+</form>
+</div>
+
+{% endblock %}

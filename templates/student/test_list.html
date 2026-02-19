@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">🧪 My Online Tests</h3>
+
+{% if tests %}
+  {% for test, job, app_id in tests %}
+    <div class="card p-3 mb-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6>{{ job.title }}</h6>
+          <small class="text-muted">
+            Duration: {{ test.duration_minutes }} mins
+          </small>
+        </div>
+
+        {% if test.is_active %}
+          <a href="{{ url_for('start_test', app_id=app_id) }}"
+             class="btn btn-success btn-sm">
+             Start Test
+          </a>
+        {% else %}
+          <span class="badge bg-secondary">
+            Test Not Active
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">No tests assigned.</p>
+{% endif %}
+
+{% endblock %}

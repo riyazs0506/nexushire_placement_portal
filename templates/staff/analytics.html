@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">📊 Placement Analytics</h3>
+
+<!-- ===== Department-wise Placement ===== -->
+<div class="card p-4 mb-4">
+  <h5>Department-wise Placement %</h5>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Placed</th>
+        <th>Total Students</th>
+        <th>Placement %</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dept, placed, total, percent in department_data %}
+      <tr>
+        <td>{{ dept }}</td>
+        <td>{{ placed }}</td>
+        <td>{{ total }}</td>
+        <td>{{ percent }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== Company-wise Offers ===== -->
+<div class="card p-4">
+  <h5>Company-wise Offers</h5>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Offers Given</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for company, count in company_offers %}
+      <tr>
+        <td>{{ company }}</td>
+        <td>{{ count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

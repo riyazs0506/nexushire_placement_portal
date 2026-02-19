@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title mb-4">All Registered Students</h2>
+
+<div class="card p-4">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Department</th>
+        <th>CGPA</th>
+        <th>Consent</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for u, p, c in students %}
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ p.department }}</td>
+        <td>{{ p.cgpa }}</td>
+
+        <td>
+          {% if c and c.consent_given %}
+            <span class="badge bg-success">Signed</span>
+          {% else %}
+            <span class="badge bg-warning">Pending</span>
+          {% endif %}
+        </td>
+
+        <td class="d-flex gap-2">
+
+  <a href="{{ url_for('staff_view_student', student_id=u.id) }}"
+     class="btn btn-sm btn-primary">
+    View
+  </a>
+
+  <a href="{{ url_for('student_profile_edit_toggle', student_id=u.id) }}"
+     class="btn btn-sm {{ 'btn-danger' if u.profile_edit_enabled else 'btn-success' }}">
+    {{ 'Disable Edit' if u.profile_edit_enabled else 'Enable Edit' }}
+  </a>
+
+</td>
+
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
